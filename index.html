@@ -27,6 +27,8 @@ h2{font-size:clamp(26px,4.2vw,40px);line-height:1.12;letter-spacing:-.02em;font-
 h3{font-size:19px;line-height:1.25}
 .lead{font-size:clamp(18px,2.3vw,22px);color:var(--mut);margin-top:18px}
 .hl{color:var(--g)}
+.says{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.says span{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 13px;font-size:15px;font-style:italic;color:var(--mut)}
 .hero{display:grid;gap:36px;align-items:center;padding:28px 0 56px}
 @media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;padding:48px 0 84px}}
 .pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:18px}
@@ -123,8 +125,13 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
   <div class="hero">
     <div>
       <div class="pill"><span class="dot"></span><span data-i="pill">Essencial para quem vende pelo WhatsApp ou presta serviços</span></div>
+      <div class="says">
+        <span data-i="q1">“Agora não posso atender.”</span>
+        <span data-i="q2">“Na real, nem gosto mais de atender telefone.”</span>
+        <span data-i="q3">“Deve ser telemarketing de novo…”</span>
+      </div>
       <h1 data-i="h1">Ligaram e você não atendeu? <span class="hl">A pessoa recebe sua mensagem no WhatsApp. Sozinho.</span></h1>
-      <p class="lead" data-i="lead">Cada ligação perdida pode ser um cliente indo para o concorrente. O Retorno Automático responde na hora por você e ainda mostra quem era gente de verdade e quem era telemarketing.</p>
+      <p class="lead" data-i="lead">Tudo bem não atender. O Retorno Automático retoma a conversa pelo WhatsApp com quem é gente de verdade, e deixa o robô do telemarketing falando sozinho.</p>
       <div class="cta">
         <a class="btn dl" href="#preco" data-i="cta1">Quero no meu celular</a>
         <a class="btn ghost" href="#como" data-i="cta2">Ver como funciona</a>
@@ -330,11 +337,12 @@ var WA="5551989272716";
 var ES={
 pill:"Esencial para quien vende por WhatsApp o presta servicios",
 h1:'¿Te llamaron y no atendiste? <span class="hl">La persona recibe tu mensaje por WhatsApp. Solo.</span>',
-lead:"Cada llamada perdida puede ser un cliente que se va con la competencia. Retorno Automático responde al instante por ti y además muestra quién era una persona real y quién era telemarketing.",
+lead:"Está bien no atender. Retorno Automático retoma la conversación por WhatsApp con quien es una persona real, y deja al robot de telemarketing hablando solo.",
 cta1:"Lo quiero en mi celular",cta2:"Ver cómo funciona",
 c1:"Separa clientes de telemarketing: ves quién tiene WhatsApp y quién es robot",c2:"Se instala en 2 minutos en Android, sin registro ni contraseña",c3:"Un solo pago para usar el año entero",
 ios:"Estás en un iPhone. Por ahora Retorno Automático funciona solo en celulares Android.",
 desk:"Estás en la computadora. La app se instala en el celular Android:",sendme:"enviar este enlace a mi WhatsApp",
+q1:"“Ahora no puedo atender.”",q2:"“La verdad, ya ni me gusta contestar el teléfono.”",q3:"“Seguro es telemarketing otra vez…”",
 m_name:"Cliente nuevo",m_today:"HOY",m_missed:"📞 Llamada perdida a las 14:32",
 m_me:"Hola, vi que me llamaste. Ahora no puedo atender, pero podemos hablar por aquí. ¿Qué necesitas?",m_tag:"enviado solo por la app",
 m_you:"¡Hola! Quería un presupuesto, puede ser por aquí 🙂",
