@@ -62,13 +62,13 @@ section{padding:60px 0}
 .chat{padding:16px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
 .sys{align-self:center;background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;color:#C0392B;font-weight:700;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .sys.t{color:#5b6b63;font-weight:600;background:#DDEFE6}
-.bub{max-width:84%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1);opacity:0;transform:translateY(8px);animation:in .5s forwards}
+.bub{max-width:84%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:in .5s both}
 .bub.me{align-self:flex-end;background:var(--wa);border-top-right-radius:3px;animation-delay:1.1s}
 .bub.you{align-self:flex-start;background:#fff;border-top-left-radius:3px;animation-delay:2.6s}
 .bub small{display:block;text-align:right;color:#7b8a83;font-size:11px;margin-top:3px}
-.tag{align-self:flex-end;font-size:12px;font-weight:800;color:var(--g2);background:#fff;border-radius:99px;padding:4px 10px;opacity:0;animation:in .5s 1.7s forwards}
-@keyframes in{to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.bub,.tag{animation:none;opacity:1;transform:none}}
+.tag{align-self:flex-end;font-size:12px;font-weight:800;color:var(--g2);background:#fff;border-radius:99px;padding:4px 10px;animation:in .5s 1.7s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.bub,.tag{animation:none}}
 .score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:18px}
 .score b{display:block;font-size:34px;color:var(--g);line-height:1.1}
 .score span{font-size:13px;color:var(--mut)}
@@ -122,17 +122,17 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
 
   <div class="hero">
     <div>
-      <div class="pill"><span class="dot"></span><span data-i="pill">Para Android · funciona com WhatsApp e WhatsApp Business</span></div>
+      <div class="pill"><span class="dot"></span><span data-i="pill">Essencial para quem vende pelo WhatsApp ou presta serviços</span></div>
       <h1 data-i="h1">Ligaram e você não atendeu? <span class="hl">A pessoa recebe sua mensagem no WhatsApp. Sozinho.</span></h1>
-      <p class="lead" data-i="lead">Cada ligação perdida pode ser um cliente indo para o concorrente. O Retorno Automático responde na hora por você, e a conversa continua no WhatsApp.</p>
+      <p class="lead" data-i="lead">Cada ligação perdida pode ser um cliente indo para o concorrente. O Retorno Automático responde na hora por você e ainda mostra quem era gente de verdade e quem era telemarketing.</p>
       <div class="cta">
         <a class="btn dl" href="#preco" data-i="cta1">Quero no meu celular</a>
         <a class="btn ghost" href="#como" data-i="cta2">Ver como funciona</a>
       </div>
       <ul class="checks">
-        <li data-i="c1">Instala em 2 minutos, sem cadastro e sem senha</li>
-        <li data-i="c2">Tudo fica no seu celular: nada vai para servidores</li>
-        <li data-i="c3">Menos de R$ 6 por mês no preço de lançamento</li>
+        <li data-i="c1">Separa cliente de telemarketing: você vê quem tem WhatsApp e quem é robô</li>
+        <li data-i="c2">Instala em 2 minutos no Android, sem cadastro e sem senha</li>
+        <li data-i="c3">R$ 67,90 para usar o ano inteiro: dá menos de R$ 6 por mês</li>
       </ul>
       <div class="notice" id="ios" data-i="ios">Você está num iPhone. Por enquanto o Retorno Automático funciona só em celulares Android.</div>
       <div class="notice" id="desk"><span data-i="desk">Você está no computador. O app é instalado no celular Android:</span> <a class="link" id="sendme" target="_blank" rel="noopener" data-i="sendme">enviar este link para o meu WhatsApp</a></div>
@@ -153,6 +153,32 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
     </div>
   </div>
 </div>
+
+<section>
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center;margin-top:0">
+      <div>
+        <h2 data-i="s_h">Gente de verdade ou telemarketing? O app separa para você</h2>
+        <p class="lead" data-i="s_l">Robô toca poucos segundos e desliga: esse nem recebe resposta. E quando o número que ligou não tem WhatsApp, isso aparece na sua lista. Você bate o olho e sabe para quem vale a pena retornar.</p>
+        <ul class="checks">
+          <li data-i="s1">Veja quais números têm WhatsApp e quais não têm</li>
+          <li data-i="s2">Placar da semana: ligações perdidas, mensagens enviadas e quem voltou a falar</li>
+          <li data-i="s3">Só números e horários: o app não lê suas conversas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-i="s_t">Últimos 7 dias</h3>
+        <div class="score"><div><b>23</b><span data-i="s_a">ligações perdidas</span></div><div><b>17</b><span data-i="s_b">mensagens enviadas</span></div><div><b>11</b><span data-i="s_c">voltaram a falar</span></div></div>
+        <div class="rows">
+          <div class="row"><span>(51) 9••••-0412</span><em class="ok" data-i="r1">Mensagem enviada</em></div>
+          <div class="row"><span>(11) 4••••-7700</span><em class="off" data-i="r2">Parecia robô</em></div>
+          <div class="row"><span>(51) 3•••-2218</span><em class="off" data-i="r3">Não tem WhatsApp</em></div>
+        </div>
+        <p class="micro" data-i="s_ex">Exemplo ilustrativo da tela do app.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="alt">
   <div class="wrap">
@@ -191,35 +217,9 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
       <div class="card"><div class="ico">💬</div><h3 data-i="b1h">Uma mensagem por pessoa por dia</h3><p data-i="b1p">Mesmo que ela ligue cinco vezes. Se vocês já estão conversando, o app não manda nada.</p></div>
       <div class="card"><div class="ico">👆</div><h3 data-i="b2h">Enviar sozinho ou perguntar antes</h3><p data-i="b2p">Prefere decidir? O celular pergunta "Fulano ligou. Enviar?" e você responde com um toque, até na tela bloqueada.</p></div>
       <div class="card"><div class="ico">🚫</div><h3 data-i="b3h">Robô de telemarketing fica de fora</h3><p data-i="b3p">Toque de poucos segundos de número desconhecido não recebe resposta. E quando o número nem tem WhatsApp, o app mostra isso para você.</p></div>
-      <div class="card"><div class="ico">🕗</div><h3 data-i="b4h">Respeita o horário</h3><p data-i="b4p">Mensagem que atrasou não sai de madrugada: o app pergunta antes. Quem atende 24 horas libera com uma chave.</p></div>
-      <div class="card"><div class="ico">👨‍👩‍👧</div><h3 data-i="b5h">Quem nunca recebe</h3><p data-i="b5p">Família e amigos ficam numa lista à parte. E quem responder SAIR não recebe mais.</p></div>
-      <div class="card"><div class="ico">📲</div><h3 data-i="b6h">Você ligou e não atenderam?</h3><p data-i="b6p">Se quiser, o app avisa seus contatos salvos por WhatsApp que você tentou falar.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="grid g2" style="align-items:center;margin-top:0">
-      <div>
-        <h2 data-i="s_h">Você vê o resultado em números</h2>
-        <p class="lead" data-i="s_l">O placar mostra quantas ligações você perdeu, quantas mensagens saíram e quantas pessoas voltaram a falar com você.</p>
-        <ul class="checks">
-          <li data-i="s1">Descubra quais números eram de gente de verdade</li>
-          <li data-i="s2">Veja quem ligou enquanto você estava ocupado</li>
-          <li data-i="s3">Só números e horários: o app não lê suas conversas</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-i="s_t">Últimos 7 dias</h3>
-        <div class="score"><div><b>23</b><span data-i="s_a">ligações perdidas</span></div><div><b>17</b><span data-i="s_b">mensagens enviadas</span></div><div><b>11</b><span data-i="s_c">voltaram a falar</span></div></div>
-        <div class="rows">
-          <div class="row"><span>(51) 9••••-0412</span><em class="ok" data-i="r1">Mensagem enviada</em></div>
-          <div class="row"><span>(11) 4••••-7700</span><em class="off" data-i="r2">Parecia robô</em></div>
-          <div class="row"><span>(51) 3•••-2218</span><em class="off" data-i="r3">Não tem WhatsApp</em></div>
-        </div>
-        <p class="micro" data-i="s_ex">Exemplo ilustrativo da tela do app.</p>
-      </div>
+      <div class="card"><div class="ico">🕗</div><h3 data-i="b4h">Respeita o horário</h3><p data-i="b4p">Ninguém recebe mensagem sua de madrugada. Se a resposta atrasou, fora do horário que você escolher o app pergunta antes de enviar. Atende 24 horas? É só deixar liberado.</p></div>
+      <div class="card"><div class="ico">👨‍👩‍👧</div><h3 data-i="b5h">Quem nunca recebe</h3><p data-i="b5p">Coloque família e amigos na lista de quem nunca recebe, com um toque. E quem responder SAIR não recebe mais.</p></div>
+      <div class="card"><div class="ico">📲</div><h3 data-i="b6h">Você ligou e não atenderam?</h3><p data-i="b6p">Ligue uma chave e o app avisa por WhatsApp o contato salvo que você tentou falar com ele.</p></div>
     </div>
   </div>
 </section>
@@ -280,14 +280,14 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
   <div class="wrap" style="max-width:800px">
     <div class="center"><h2 data-i="f_h">Perguntas frequentes</h2></div>
     <div style="margin-top:28px">
-      <details><summary data-i="f1q">A mensagem sai do meu número mesmo?</summary><p data-i="f1a">Sim. O app usa o WhatsApp ou o WhatsApp Business que já está no seu celular. A pessoa vê a mensagem como se você tivesse digitado.</p></details>
-      <details><summary data-i="f2q">Meu WhatsApp pode ser bloqueado por isso?</summary><p data-i="f2a">O app foi feito para o uso mais cuidadoso possível: só responde quem ligou para você, no máximo uma vez por dia por pessoa e com limite por hora. Não é ferramenta de disparo em massa. Ainda assim, ele não é um produto oficial do WhatsApp, e nenhuma ferramenta de fora pode prometer risco zero.</p></details>
-      <details><summary data-i="f3q">Por que o Android mostra um aviso na instalação?</summary><p data-i="f3a">Porque o app é instalado por link e precisa de permissões fortes para funcionar: ver quem ligou e tocar em Enviar no WhatsApp por você. O aviso aparece para apps assim. Nada do que o app vê sai do seu celular.</p></details>
       <details><summary data-i="f4q">Funciona com o celular bloqueado?</summary><p data-i="f4a">Chamada perdida pelo WhatsApp é respondida na hora, mesmo bloqueado. Ligação normal com celular bloqueado por senha é respondida assim que você desbloquear, dentro do horário que você escolher.</p></details>
-      <details><summary data-i="f5q">Funciona no iPhone?</summary><p data-i="f5a">Não. O iPhone não permite esse tipo de aplicativo. Funciona em celulares Android.</p></details>
       <details><summary data-i="f6q">Como é o pagamento e a ativação?</summary><p data-i="f6a">Pelo Pix. No app, toque em "Pedir código e suporte": abre uma conversa no WhatsApp, você paga e recebe um código de ativação válido por 12 meses para aquele aparelho. Não há cobrança automática: quando vencer, você renova se quiser.</p></details>
       <details><summary data-i="f7q">Posso testar antes de pagar?</summary><p data-i="f7a">Pode: são 17 dias grátis. Só que o preço de R$ 67,90 vale para quem ativa na instalação. Depois do teste, o acesso de 12 meses sai por R$ 97.</p></details>
       <details><summary data-i="f8q">E se eu trocar de celular?</summary><p data-i="f8a">O código vale para um aparelho. Trocou ou formatou? Chame o suporte pelo WhatsApp que a gente transfere.</p></details>
+      <details><summary data-i="f5q">Funciona no iPhone?</summary><p data-i="f5a">Não. O iPhone não permite esse tipo de aplicativo. Funciona em celulares Android.</p></details>
+      <details><summary data-i="f1q">A mensagem sai do meu número mesmo?</summary><p data-i="f1a">Sim. O app usa o WhatsApp ou o WhatsApp Business que já está no seu celular. A pessoa vê a mensagem como se você tivesse digitado.</p></details>
+      <details><summary data-i="f2q">O app faz disparo em massa?</summary><p data-i="f2a">Não. Ele faz o que você faria à mão: responde quem ligou para você. É no máximo uma mensagem por pessoa por dia, com limite por hora, e nunca escreve para quem não te procurou. O Retorno Automático é um aplicativo independente, sem vínculo com o WhatsApp.</p></details>
+      <details><summary data-i="f3q">Por que o Android pede uma confirmação ao instalar?</summary><p data-i="f3a">Porque o app é baixado direto desta página, e não da loja do Google. O Android faz isso com todo app instalado por link: é só tocar em "Instalar mesmo assim". Para trabalhar, o app precisa ver quem ligou e tocar em Enviar por você, e nada disso sai do seu celular.</p></details>
     </div>
   </div>
 </section>
@@ -328,11 +328,11 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
 var APK="https://github.com/diegoirs23/retorno-automatico-app/releases/latest/download/RetornoAutomatico.apk";
 var WA="5551989272716";
 var ES={
-pill:"Para Android · funciona con WhatsApp y WhatsApp Business",
+pill:"Esencial para quien vende por WhatsApp o presta servicios",
 h1:'¿Te llamaron y no atendiste? <span class="hl">La persona recibe tu mensaje por WhatsApp. Solo.</span>',
-lead:"Cada llamada perdida puede ser un cliente que se va con la competencia. Retorno Automático responde al instante por ti, y la conversación sigue por WhatsApp.",
+lead:"Cada llamada perdida puede ser un cliente que se va con la competencia. Retorno Automático responde al instante por ti y además muestra quién era una persona real y quién era telemarketing.",
 cta1:"Lo quiero en mi celular",cta2:"Ver cómo funciona",
-c1:"Se instala en 2 minutos, sin registro ni contraseña",c2:"Todo queda en tu celular: nada va a servidores",c3:"Precio de lanzamiento por 12 meses",
+c1:"Separa clientes de telemarketing: ves quién tiene WhatsApp y quién es robot",c2:"Se instala en 2 minutos en Android, sin registro ni contraseña",c3:"Un solo pago para usar el año entero",
 ios:"Estás en un iPhone. Por ahora Retorno Automático funciona solo en celulares Android.",
 desk:"Estás en la computadora. La app se instala en el celular Android:",sendme:"enviar este enlace a mi WhatsApp",
 m_name:"Cliente nuevo",m_today:"HOY",m_missed:"📞 Llamada perdida a las 14:32",
@@ -350,11 +350,11 @@ b_h:"Hecho para no parecer robot y no molestar a nadie",b_l:"Es una respuesta pa
 b1h:"Un mensaje por persona por día",b1p:"Aunque llame cinco veces. Si ya están conversando, la app no envía nada.",
 b2h:"Enviar solo o preguntar antes",b2p:'¿Prefieres decidir? El celular pregunta "Fulano llamó. ¿Enviar?" y respondes con un toque, incluso con la pantalla bloqueada.',
 b3h:"El robot de telemarketing queda fuera",b3p:"Un timbre de pocos segundos de un número desconocido no recibe respuesta. Y cuando el número ni tiene WhatsApp, la app te lo muestra.",
-b4h:"Respeta el horario",b4p:"El mensaje que se atrasó no sale de madrugada: la app pregunta antes. Quien atiende 24 horas lo libera con un interruptor.",
-b5h:"Quién nunca recibe",b5p:"Familia y amigos quedan en una lista aparte. Y quien responda SALIR no recibe más.",
-b6h:"¿Llamaste y no te atendieron?",b6p:"Si quieres, la app avisa por WhatsApp a tus contactos guardados que intentaste hablar.",
-s_h:"Ves el resultado en números",s_l:"El marcador muestra cuántas llamadas perdiste, cuántos mensajes salieron y cuántas personas volvieron a hablar contigo.",
-s1:"Descubre qué números eran de personas reales",s2:"Mira quién llamó mientras estabas ocupado",s3:"Solo números y horarios: la app no lee tus conversaciones",
+b4h:"Respeta el horario",b4p:"Nadie recibe un mensaje tuyo de madrugada. Si la respuesta se atrasó, fuera del horario que elijas la app pregunta antes de enviar. ¿Atiendes 24 horas? Solo déjalo liberado.",
+b5h:"Quién nunca recibe",b5p:"Pon a familia y amigos en la lista de quién nunca recibe, con un toque. Y quien responda SALIR no recibe más.",
+b6h:"¿Llamaste y no te atendieron?",b6p:"Activa un interruptor y la app avisa por WhatsApp al contacto guardado que intentaste hablar con él.",
+s_h:"¿Persona real o telemarketing? La app lo separa por ti",s_l:"El robot suena pocos segundos y corta: ese ni recibe respuesta. Y cuando el número que llamó no tiene WhatsApp, eso aparece en tu lista. De un vistazo sabes a quién vale la pena devolverle la llamada.",
+s1:"Mira qué números tienen WhatsApp y cuáles no",s2:"Marcador de la semana: llamadas perdidas, mensajes enviados y quién volvió a hablar",s3:"Solo números y horarios: la app no lee tus conversaciones",
 s_t:"Últimos 7 días",s_a:"llamadas perdidas",s_b:"mensajes enviados",s_c:"volvieron a hablar",
 r1:"Mensaje enviado",r2:"Parecía robot",r3:"No tiene WhatsApp",s_ex:"Ejemplo ilustrativo de la pantalla de la app.",
 e_h:"Para quien vive del teléfono",e_l:"Si tu cliente llama antes de comprar, cada llamada perdida tiene precio.",
@@ -375,8 +375,8 @@ i2h:"Ábrelo e instala",i2p:'Android puede pedir permiso para instalar y mostrar
 i3h:"Sigue el paso a paso",i3p:"La propia app abre cada pantalla y muestra dónde tocar. Toma unos 2 minutos.",
 f_h:"Preguntas frecuentes",
 f1q:"¿El mensaje sale de mi número?",f1a:"Sí. La app usa el WhatsApp o WhatsApp Business que ya está en tu celular. La persona ve el mensaje como si lo hubieras escrito tú.",
-f2q:"¿Pueden bloquear mi WhatsApp por esto?",f2a:"La app fue hecha para el uso más cuidadoso posible: solo responde a quien te llamó, máximo una vez por día por persona y con límite por hora. No es una herramienta de envío masivo. Aun así, no es un producto oficial de WhatsApp, y ninguna herramienta externa puede prometer riesgo cero.",
-f3q:"¿Por qué Android muestra un aviso al instalar?",f3a:"Porque la app se instala por enlace y necesita permisos fuertes para funcionar: ver quién llamó y tocar Enviar en WhatsApp por ti. El aviso aparece para apps así. Nada de lo que la app ve sale de tu celular.",
+f2q:"¿La app hace envíos masivos?",f2a:"No. Hace lo que harías a mano: responde a quien te llamó. Es máximo un mensaje por persona por día, con límite por hora, y nunca le escribe a quien no te buscó. Retorno Automático es una aplicación independiente, sin vínculo con WhatsApp.",
+f3q:"¿Por qué Android pide una confirmación al instalar?",f3a:"Porque la app se descarga directo de esta página y no de la tienda de Google. Android hace eso con toda app instalada por enlace: solo toca \"Instalar de todos modos\". Para trabajar, la app necesita ver quién llamó y tocar Enviar por ti, y nada de eso sale de tu celular.",
 f4q:"¿Funciona con el celular bloqueado?",f4a:"La llamada perdida por WhatsApp se responde al instante, incluso bloqueado. La llamada normal con el celular bloqueado con clave se responde apenas lo desbloquees, dentro del horario que elijas.",
 f5q:"¿Funciona en iPhone?",f5a:"No. El iPhone no permite este tipo de aplicación. Funciona en celulares Android.",
 f6q:"¿Cómo es el pago y la activación?",f6a:'En la app, toca "Pedir código y soporte": se abre una conversación de WhatsApp, coordinas el pago y recibes un código de activación válido por 12 meses para ese equipo. No hay cobro automático: cuando venza, renuevas si quieres.',
