@@ -3,307 +3,405 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retorno Automático: quem ligou e você não atendeu recebe sua mensagem no WhatsApp</title>
-<meta name="description" content="Aplicativo Android que responde sozinho, pelo WhatsApp, quem ligou e você não conseguiu atender. Preço de lançamento: R$ 67,90 por 12 meses.">
+<title>Retorno Automático</title>
+<meta name="description" content="Ligaram e você não atendeu? A pessoa recebe sua mensagem no WhatsApp, sozinho. R$ 67,90 uma vez, para usar 12 meses.">
 <meta property="og:title" content="Retorno Automático">
 <meta property="og:description" content="Quem ligou e você não atendeu recebe sua mensagem no WhatsApp. Sozinho.">
-<meta name="theme-color" content="#0B8F5A">
+<meta name="theme-color" content="#0E2A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0B8F5A;--g2:#087248;--ink:#0F1A14;--mut:#55655C;--bg:#F5F7F4;--card:#fff;--line:#E1E7E2;--warn:#FFD84D;--wa:#E7FFDB;--r:22px}
+/* Ideia: a pagina segue a linha do tempo de uma ligacao perdida (hora, perdida, mensagem, resposta). */
+:root{
+  --ink:#0E2A2B;      /* verde-petroleo quase preto: texto e faixas escuras */
+  --paper:#F3F6F2;    /* papel levemente esverdeado */
+  --card:#FFFFFF;
+  --line:#D9E1DA;
+  --mut:#5A6B66;
+  --go:#0A8F5B;       /* acao */
+  --go2:#077348;
+  --bubble:#D9FDD3;   /* balao enviado do WhatsApp */
+  --miss:#D4412C;     /* ligacao perdida */
+  --mark:#FFE45C;     /* marca-texto do preco */
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;padding-bottom:84px}
-img,svg{max-width:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#fff;font-size:18px}
-.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
-.lang button{border:0;background:none;padding:7px 13px;font:inherit;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6.4vw,72px);line-height:1;font-weight:800}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:800}
+h3{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+p{max-width:62ch}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--go2)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mut)}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;gap:2px;font-size:13px;font-weight:700}
+.lang button{border:0;background:none;padding:6px 9px;border-radius:8px;cursor:pointer;color:var(--mut)}
 .lang button.on{background:var(--ink);color:#fff}
-h1{font-size:clamp(32px,6.2vw,58px);line-height:1.06;letter-spacing:-.025em;font-weight:850}
-h2{font-size:clamp(26px,4.2vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:820}
-h3{font-size:19px;line-height:1.25}
-.lead{font-size:clamp(18px,2.3vw,22px);color:var(--mut);margin-top:18px}
-.hl{color:var(--g)}
-.says{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.says span{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 13px;font-size:15px;font-style:italic;color:var(--mut)}
-.hero{display:grid;gap:36px;align-items:center;padding:28px 0 56px}
-@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;padding:48px 0 84px}}
-.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:18px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px 26px;border-radius:16px;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(11,143,90,.28);transition:transform .12s,background .12s;text-align:center}
-.btn:hover{background:var(--g2);transform:translateY(-1px)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
-.btn.block{display:flex;width:100%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--go);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 24px;border-radius:14px;border:0;cursor:pointer;transition:background .12s,transform .12s;text-align:center}
+.btn:hover{background:var(--go2);transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.full{display:flex;width:100%}
+.dark .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.dark .btn.line:hover{background:#fff;color:var(--ink)}
+.link{background:none;border:0;color:var(--go2);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+
+/* hero */
+.hero{display:grid;gap:44px;padding:26px 0 70px;align-items:center}
+@media(min-width:940px){.hero{grid-template-columns:1.15fr .85fr;gap:56px;padding:44px 0 96px}}
+.log{list-style:none;padding:0;display:grid;gap:6px;margin:18px 0 26px;font-size:15.5px;color:var(--mut)}
+.log li{display:flex;gap:10px;align-items:baseline}
+.log time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--miss);flex:none}
+.log i{font-style:italic}
+.hero .lead{margin-top:20px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.micro{font-size:14px;color:var(--mut);margin-top:12px}
-.checks{list-style:none;padding:0;margin-top:20px;display:grid;gap:8px}
-.checks li{padding-left:30px;position:relative}
-.checks li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;margin-top:2px}
-section{padding:60px 0}
-.center{text-align:center;max-width:760px;margin:0 auto}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dark{background:var(--ink);color:#fff}
-.dark .lead,.dark p{color:#B9C7BF}
-.grid{display:grid;gap:16px;margin-top:34px}
-@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.dark .card{background:#17251D;border-color:#24382D}.dark .card p{color:#B9C7BF}
-.card p{color:var(--mut);margin-top:6px;font-size:16px}
-.ico{width:46px;height:46px;border-radius:14px;background:#DDF5E8;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.dark .ico{background:#1F3A2C}
-.step{display:flex;gap:16px;align-items:flex-start}
-.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:850;display:grid;place-items:center;font-size:18px}
-/* celular desenhado */
-.phone{width:min(320px,86vw);margin:0 auto;background:#101915;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(15,26,20,.25)}
-.screen{background:#ECE5DD;border-radius:32px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
-.bar{background:#075E54;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.ava{width:34px;height:34px;border-radius:50%;background:#9DB3AC;display:grid;place-items:center;font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.facts b{color:var(--ink)}
+.notice{display:none;border-left:3px solid var(--mark);background:#fff;padding:12px 16px;margin-top:20px;font-size:15px;border-radius:0 10px 10px 0}
+
+/* celular */
+.phone{width:min(330px,88vw);margin:0 auto;background:var(--ink);border-radius:44px;padding:11px;box-shadow:0 34px 70px -20px rgba(14,42,43,.45)}
+.screen{background:#EFE9E0;border-radius:34px;overflow:hidden;min-height:540px;display:flex;flex-direction:column}
+.bar{background:#0B5D52;color:#fff;padding:15px 16px;display:flex;align-items:center;gap:11px;font-weight:700;font-size:15px}
+.ava{width:34px;height:34px;border-radius:50%;background:#8FB3AA}
 .chat{padding:16px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
-.sys{align-self:center;background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;color:#C0392B;font-weight:700;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.sys.t{color:#5b6b63;font-weight:600;background:#DDEFE6}
-.bub{max-width:84%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:in .5s both}
-.bub.me{align-self:flex-end;background:var(--wa);border-top-right-radius:3px;animation-delay:1.1s}
-.bub.you{align-self:flex-start;background:#fff;border-top-left-radius:3px;animation-delay:2.6s}
-.bub small{display:block;text-align:right;color:#7b8a83;font-size:11px;margin-top:3px}
-.tag{align-self:flex-end;font-size:12px;font-weight:800;color:var(--g2);background:#fff;border-radius:99px;padding:4px 10px;animation:in .5s 1.7s both}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){.bub,.tag{animation:none}}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:18px}
-.score b{display:block;font-size:34px;color:var(--g);line-height:1.1}
+.sys{align-self:center;background:#fff;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--miss);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.sys.day{color:var(--mut);background:#DCE9E2;font-weight:600}
+.bub{max-width:86%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .5s both}
+.bub.me{align-self:flex-end;background:var(--bubble);border-top-right-radius:3px;animation-delay:.9s}
+.bub.you{align-self:flex-start;background:#fff;border-top-left-radius:3px;animation-delay:2.2s}
+.bub small{display:block;text-align:right;color:#74847d;font-size:11px;margin-top:3px;font-variant-numeric:tabular-nums}
+.auto{align-self:flex-end;font-size:11.5px;font-weight:700;color:var(--go2);animation:pop .5s 1.4s both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.bub,.auto{animation:none}}
+
+section{padding:72px 0}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.dark{background:var(--ink);color:#fff}
+.dark .lead,.dark p{color:#B4C6C0}
+.dark .eyebrow{color:#7FD9AE}
+.head{display:grid;gap:14px;margin-bottom:38px;max-width:760px}
+
+/* sem / com */
+.vs{display:grid;gap:18px}
+@media(min-width:800px){.vs{grid-template-columns:1fr 1fr;gap:26px}}
+.col{border-radius:22px;padding:26px 26px 28px;border:1px solid var(--line);background:var(--paper)}
+.col.win{background:var(--ink);color:#fff;border-color:var(--ink)}
+.col h3{margin-bottom:16px}
+.tl{list-style:none;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.win .tl li{border-color:rgba(255,255,255,.16)}
+.tl time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut)}
+.win .tl time{color:#7FD9AE}
+.tl .end{font-weight:700}
+.col:not(.win) .end{color:var(--miss)}
+
+/* gente x robo */
+.two{display:grid;gap:36px;align-items:center}
+@media(min-width:880px){.two{grid-template-columns:1fr 1fr;gap:60px}}
+.ticks{list-style:none;padding:0;display:grid;gap:10px;margin-top:20px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li:before{content:"";position:absolute;left:2px;top:.5em;width:13px;height:7px;border-left:2.5px solid var(--go);border-bottom:2.5px solid var(--go);transform:rotate(-45deg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 50px -30px rgba(14,42,43,.35)}
+.panel h3{font-size:16px;font-family:var(--body);font-weight:700;color:var(--mut);letter-spacing:0}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.score b{display:block;font-family:var(--display);font-size:40px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .score span{font-size:13px;color:var(--mut)}
-.rows{display:grid;gap:8px;margin-top:16px}
-.row{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
-.row em{font-style:normal;font-weight:700}
-.ok{color:var(--g2)}.off{color:#8A968F}
+.calls{list-style:none;padding:0}
+.calls li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.st{font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.st:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--go2)}.st.no{color:#8B9893}.st.bot{color:var(--miss)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* recursos */
+.feat{display:grid;gap:0 48px}
+@media(min-width:800px){.feat{grid-template-columns:1fr 1fr}}
+.feat div{padding:22px 0;border-top:1px solid var(--line)}
+.feat p{color:var(--mut);margin-top:6px;font-size:16px}
+
+/* para quem */
+.who{display:grid;gap:0 48px}
+@media(min-width:800px){.who{grid-template-columns:1fr 1fr}}
+.who div{padding:18px 0;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1fr;gap:2px}
+.who b{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.who span{color:#B4C6C0;font-size:16px}
+
 /* preco */
-.price{max-width:560px;margin:34px auto 0;background:#fff;border:2px solid var(--g);border-radius:28px;padding:30px 26px;text-align:center;position:relative;color:var(--ink)}
-.ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--warn);color:var(--ink);font-weight:850;font-size:13px;padding:6px 16px;border-radius:99px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
-.from{color:var(--mut);font-size:17px;margin-top:8px}
-.from s{color:#B0392B}
-.big{font-size:clamp(54px,12vw,76px);font-weight:880;letter-spacing:-.04em;line-height:1;margin:8px 0 2px}
-.big small{font-size:.38em;font-weight:800;letter-spacing:0}
-.per{font-weight:750}
-.less{display:inline-block;background:#DDF5E8;color:var(--g2);font-weight:800;border-radius:99px;padding:5px 14px;margin-top:12px;font-size:15px}
-.price .checks{text-align:left;max-width:400px;margin:22px auto}
-.later{font-size:15px;color:var(--mut);margin-top:14px}
-.link{background:none;border:0;font:inherit;color:var(--g2);font-weight:750;text-decoration:underline;cursor:pointer;padding:6px}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-top:10px}
-summary{cursor:pointer;font-weight:750;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.price{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(14,42,43,.4)}
+@media(min-width:860px){.price{grid-template-columns:1.05fr .95fr}}
+.pl{padding:34px 30px}
+.pr{padding:34px 30px;background:var(--paper);border-top:1px solid var(--line)}
+@media(min-width:860px){.pr{border-top:0;border-left:1px solid var(--line)}}
+.tagline{display:inline-block;background:var(--mark);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:7px}
+.was{color:var(--mut);margin-top:18px;font-size:16px}
+.was s{color:var(--miss)}
+.amount{font-family:var(--display);font-weight:800;font-size:clamp(60px,11vw,92px);line-height:.95;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+.amount small{font-size:.36em;letter-spacing:0;margin-right:6px}
+.once{font-family:var(--display);font-size:24px;font-weight:700;margin-top:12px;letter-spacing:-.01em}
+.math{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);color:var(--mut);font-size:16px;font-variant-numeric:tabular-nums}
+.math b{color:var(--ink)}
+.pr .ticks{margin:0 0 24px}
+.small{font-size:14px;color:var(--mut);margin-top:12px}
+.or{display:block;text-align:center;margin:10px auto 0}
+
+.steps{display:grid;gap:22px;counter-reset:s}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:34px}}
+.steps div{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps div:before{content:counter(s);font-family:var(--display);font-weight:800;font-size:34px;line-height:1;display:block;margin-bottom:8px}
+.steps p{color:var(--mut);margin-top:6px;font-size:16px}
+
+.faq{max-width:780px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:19px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:22px;color:var(--g);font-weight:800;line-height:1}
-details[open] summary:after{content:"–"}
-details p{color:var(--mut);padding-bottom:18px}
-footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center;z-index:20}
-.sticky .p{font-weight:850;font-size:17px;line-height:1.1}
-.sticky .p small{display:block;font-weight:600;color:var(--mut);font-size:12px}
-.sticky .btn{padding:13px 20px;font-size:16px;box-shadow:none}
-.notice{display:none;background:#FFF6D6;border:1px solid #F0DC8C;border-radius:16px;padding:14px 18px;margin-top:18px;font-size:15px}
-.modal{position:fixed;inset:0;background:rgba(15,26,20,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+summary:after{content:"+";font-family:var(--display);font-size:24px;line-height:1;color:var(--go)}
+details[open] summary:after{content:"−"}
+details p{color:var(--mut);padding-bottom:20px}
+
+footer{padding:36px 0 110px;color:var(--mut);font-size:14px}
+footer p{max-width:none}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 14px 34px -10px rgba(14,42,43,.6)}
+.dock span{font-size:14px;color:#B4C6C0;line-height:1.25}
+.dock b{display:block;color:#fff;font-size:15px}
+.dock .btn{padding:12px 18px;font-size:16px}
+@media(min-width:940px){.dock{display:none}footer{padding-bottom:40px}}
+
+.modal{position:fixed;inset:0;background:rgba(14,42,43,.66);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
 .modal.on{display:flex}
-.box{background:#fff;border-radius:26px;max-width:460px;width:100%;padding:30px 26px;text-align:center;position:relative}
-.box h3{font-size:26px;letter-spacing:-.02em}
-.box p{color:var(--mut);margin-top:10px}
-.x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:28px;color:var(--mut);cursor:pointer;line-height:1}
+.box{background:#fff;border-radius:24px;max-width:480px;width:100%;padding:30px 26px 26px;position:relative;max-height:96vh;overflow:auto}
+.box h3{font-size:26px;line-height:1.08;padding-right:26px}
+.box>p{color:var(--mut);margin-top:10px}
+.x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:30px;line-height:1;color:var(--mut);cursor:pointer;padding:4px 8px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
-.cmp div{border:1.5px solid var(--line);border-radius:16px;padding:14px 8px}
-.cmp div.best{border-color:var(--g);background:#F0FBF5}
-.cmp b{display:block;font-size:24px}
-.cmp span{font-size:13px;color:var(--mut)}
+.cmp div{border:1.5px solid var(--line);border-radius:14px;padding:14px 12px}
+.cmp .best{border-color:var(--go);background:#EEFAF3}
+.cmp b{display:block;font-family:var(--display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.cmp span{font-size:13px;color:var(--mut);display:block}
+.warns{list-style:none;padding:0;counter-reset:w;display:grid;gap:14px;margin:20px 0 22px}
+.warns li{counter-increment:w;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:16px}
+.warns li:before{content:counter(w);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.warns em{font-style:normal;color:var(--mut);display:block;font-size:15px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><div class="logo">↩</div>Retorno Automático</div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A8F5B"/><path d="M21 21.5c-5.5 0-10-4.5-10-10M11 11.5v5.2M11 11.5h5.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Retorno Automático
+    </div>
     <div class="lang" role="group" aria-label="Idioma"><button data-lang="pt" class="on">PT</button><button data-lang="es">ES</button></div>
   </header>
 
   <div class="hero">
     <div>
-      <div class="pill"><span class="dot"></span><span data-i="pill">Essencial para quem vende pelo WhatsApp ou presta serviços</span></div>
-      <div class="says">
-        <span data-i="q1">“Agora não posso atender.”</span>
-        <span data-i="q2">“Na real, nem gosto mais de atender telefone.”</span>
-        <span data-i="q3">“Deve ser telemarketing de novo…”</span>
-      </div>
-      <h1 data-i="h1">Ligaram e você não atendeu? <span class="hl">A pessoa recebe sua mensagem no WhatsApp. Sozinho.</span></h1>
-      <p class="lead" data-i="lead">Tudo bem não atender. O Retorno Automático retoma a conversa pelo WhatsApp com quem é gente de verdade, e deixa o robô do telemarketing falando sozinho.</p>
-      <div class="cta">
-        <a class="btn dl" href="#preco" data-i="cta1">Quero no meu celular</a>
-        <a class="btn ghost" href="#como" data-i="cta2">Ver como funciona</a>
-      </div>
-      <ul class="checks">
-        <li data-i="c1">Separa cliente de telemarketing: você vê quem tem WhatsApp e quem é robô</li>
-        <li data-i="c2">Instala em 2 minutos no Android, sem cadastro e sem senha</li>
-        <li data-i="c3">R$ 67,90 para usar o ano inteiro: dá menos de R$ 6 por mês</li>
+      <p class="eyebrow" data-i="eyebrow">Para quem vende pelo WhatsApp ou presta serviços</p>
+      <ul class="log">
+        <li><time>09:14</time><i data-i="q1">“Agora não posso atender.”</i></li>
+        <li><time>11:40</time><i data-i="q2">“Na real, nem gosto mais de atender telefone.”</i></li>
+        <li><time>14:32</time><i data-i="q3">“Deve ser telemarketing de novo…”</i></li>
       </ul>
+      <h1 data-i="h1">Ligaram e você não atendeu? O WhatsApp responde por você.</h1>
+      <p class="lead" data-i="lead">Tudo bem não atender. O Retorno Automático manda sua mensagem na hora para quem ligou, retoma a conversa com quem é gente de verdade e deixa o robô do telemarketing falando sozinho.</p>
+      <div class="cta">
+        <a class="btn" href="#preco" data-i="cta1">Quero no meu celular</a>
+        <a class="btn line" href="#como" data-i="cta2">Ver como funciona</a>
+      </div>
+      <div class="facts">
+        <span data-i="fa1"><b>R$ 67,90</b> uma vez, para usar o ano inteiro</span>
+        <span data-i="fa2"><b>2 minutos</b> para instalar</span>
+        <span data-i="fa3"><b>Android</b>, com WhatsApp ou WhatsApp Business</span>
+      </div>
       <div class="notice" id="ios" data-i="ios">Você está num iPhone. Por enquanto o Retorno Automático funciona só em celulares Android.</div>
       <div class="notice" id="desk"><span data-i="desk">Você está no computador. O app é instalado no celular Android:</span> <a class="link" id="sendme" target="_blank" rel="noopener" data-i="sendme">enviar este link para o meu WhatsApp</a></div>
     </div>
-    <div>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="bar"><div class="ava">👤</div><span data-i="m_name">Cliente novo</span></div>
-          <div class="chat">
-            <div class="sys t" data-i="m_today">HOJE</div>
-            <div class="sys" data-i="m_missed">📞 Ligação perdida às 14:32</div>
-            <div class="bub me"><span data-i="m_me">Oi, vi que você me ligou. Agora não posso atender, mas podemos conversar por aqui. O que precisa?</span><small>14:32 ✓✓</small></div>
-            <div class="tag" data-i="m_tag">enviada sozinha pelo app</div>
-            <div class="bub you"><span data-i="m_you">Oi! Queria um orçamento, pode ser por aqui mesmo 🙂</span><small>14:35</small></div>
-          </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"><div class="ava"></div><span data-i="m_name">Cliente novo</span></div>
+        <div class="chat">
+          <div class="sys day" data-i="m_today">HOJE</div>
+          <div class="sys" data-i="m_missed">Ligação perdida às 14:32</div>
+          <div class="bub me"><span data-i="m_me">Oi, vi que você me ligou. Agora não posso atender, mas podemos conversar por aqui. O que precisa?</span><small>14:32 ✓✓</small></div>
+          <div class="auto" data-i="m_tag">enviada sozinha pelo app</div>
+          <div class="bub you"><span data-i="m_you">Oi! Queria um orçamento, pode ser por aqui mesmo</span><small>14:35</small></div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<section>
+<section class="band" id="como">
   <div class="wrap">
-    <div class="grid g2" style="align-items:center;margin-top:0">
-      <div>
-        <h2 data-i="s_h">Gente de verdade ou telemarketing? O app separa para você</h2>
-        <p class="lead" data-i="s_l">Robô toca poucos segundos e desliga: esse nem recebe resposta. E quando o número que ligou não tem WhatsApp, isso aparece na sua lista. Você bate o olho e sabe para quem vale a pena retornar.</p>
-        <ul class="checks">
-          <li data-i="s1">Veja quais números têm WhatsApp e quais não têm</li>
-          <li data-i="s2">Placar da semana: ligações perdidas, mensagens enviadas e quem voltou a falar</li>
-          <li data-i="s3">Só números e horários: o app não lê suas conversas</li>
+    <div class="head">
+      <p class="eyebrow" data-i="v_e">A mesma ligação, dois finais</p>
+      <h2 data-i="v_h">Hoje quase ninguém liga duas vezes</h2>
+    </div>
+    <div class="vs">
+      <div class="col">
+        <h3 data-i="v_a">Sem o app</h3>
+        <ul class="tl">
+          <li><time>14:32</time><span data-i="va1">Cliente liga. Você está ocupado.</span></li>
+          <li><time>14:33</time><span data-i="va2">Ele liga para o próximo da lista.</span></li>
+          <li><time>16:10</time><span data-i="va3">Você retorna. Cai na caixa postal.</span></li>
+          <li><time>16:11</time><span class="end" data-i="va4">Venda perdida.</span></li>
         </ul>
       </div>
-      <div class="card">
-        <h3 data-i="s_t">Últimos 7 dias</h3>
-        <div class="score"><div><b>23</b><span data-i="s_a">ligações perdidas</span></div><div><b>17</b><span data-i="s_b">mensagens enviadas</span></div><div><b>11</b><span data-i="s_c">voltaram a falar</span></div></div>
-        <div class="rows">
-          <div class="row"><span>(51) 9••••-0412</span><em class="ok" data-i="r1">Mensagem enviada</em></div>
-          <div class="row"><span>(11) 4••••-7700</span><em class="off" data-i="r2">Parecia robô</em></div>
-          <div class="row"><span>(51) 3•••-2218</span><em class="off" data-i="r3">Não tem WhatsApp</em></div>
-        </div>
-        <p class="micro" data-i="s_ex">Exemplo ilustrativo da tela do app.</p>
+      <div class="col win">
+        <h3 data-i="v_b">Com o Retorno Automático</h3>
+        <ul class="tl">
+          <li><time>14:32</time><span data-i="vb1">Cliente liga. Você está ocupado.</span></li>
+          <li><time>14:32</time><span data-i="vb2">Ele recebe sua mensagem no WhatsApp.</span></li>
+          <li><time>14:35</time><span data-i="vb3">Ele responde o que precisa.</span></li>
+          <li><time>16:10</time><span class="end" data-i="vb4">Você fecha por escrito, quando puder.</span></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="center">
-      <h2 data-i="p_h">Hoje quase ninguém liga duas vezes</h2>
-      <p class="lead" data-i="p_l">Você está em atendimento, dirigindo, em reunião ou simplesmente não viu. Quando retorna, a pessoa já resolveu com outro.</p>
+<section>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow" data-i="s_e">Filtro de telemarketing</p>
+      <h2 data-i="s_h" style="margin-top:14px">Gente de verdade ou robô? O app separa para você</h2>
+      <p class="lead" data-i="s_l" style="margin-top:18px">Robô toca poucos segundos e desliga: esse nem recebe resposta. E quando o número que ligou não tem WhatsApp, isso aparece na sua lista. Você bate o olho e sabe para quem vale a pena retornar.</p>
+      <ul class="ticks">
+        <li data-i="s1">Veja quais números têm WhatsApp e quais não têm</li>
+        <li data-i="s2">Placar da semana: ligações perdidas, mensagens enviadas e quem voltou a falar</li>
+        <li data-i="s3">Só números e horários: o app não lê suas conversas</li>
+      </ul>
     </div>
-    <div class="grid g3">
-      <div class="card"><div class="ico">📵</div><h3 data-i="p1h">Ligação perdida é venda perdida</h3><p data-i="p1p">Quem precisa de um serviço liga para o próximo da lista. Poucos deixam recado.</p></div>
-      <div class="card"><div class="ico">⏱️</div><h3 data-i="p2h">Retornar depois quase nunca funciona</h3><p data-i="p2p">Você liga de volta, cai na caixa postal, e os dois ficam se desencontrando.</p></div>
-      <div class="card"><div class="ico">🤖</div><h3 data-i="p3h">E ainda tem o telemarketing</h3><p data-i="p3p">Metade das ligações é robô. Você perde tempo sem saber quais eram de gente de verdade.</p></div>
+    <div class="panel">
+      <h3 data-i="s_t">Últimos 7 dias</h3>
+      <div class="score"><div><b>23</b><span data-i="s_a">ligações perdidas</span></div><div><b>17</b><span data-i="s_b">mensagens enviadas</span></div><div><b>11</b><span data-i="s_c">voltaram a falar</span></div></div>
+      <ul class="calls">
+        <li><span>(51) 9••••-0412</span><span class="st ok" data-i="r1">Mensagem enviada</span></li>
+        <li><span>(11) 4•••-7700</span><span class="st bot" data-i="r2">Parecia robô</span></li>
+        <li><span>(51) 3•••-2218</span><span class="st no" data-i="r3">Não tem WhatsApp</span></li>
+        <li><span>(51) 9••••-8830</span><span class="st ok" data-i="r1">Mensagem enviada</span></li>
+      </ul>
+      <p class="note" data-i="s_ex">Exemplo ilustrativo da tela do app.</p>
     </div>
   </div>
 </section>
 
-<section id="como">
+<section class="band">
   <div class="wrap">
-    <div class="center">
-      <h2 data-i="h_h">Funciona em 3 passos, e você só faz o primeiro</h2>
-    </div>
-    <div class="grid g3">
-      <div class="card step"><div class="num">1</div><div><h3 data-i="h1h">Você instala e escreve sua mensagem</h3><p data-i="h1p">Uma vez só. O app guia cada toque da configuração.</p></div></div>
-      <div class="card step"><div class="num">2</div><div><h3 data-i="h2h">Alguém liga e você não atende</h3><p data-i="h2p">Vale para ligação normal e para chamada pelo WhatsApp.</p></div></div>
-      <div class="card step"><div class="num">3</div><div><h3 data-i="h3h">A pessoa recebe seu WhatsApp</h3><p data-i="h3p">Com a sua mensagem, do seu número. Ela responde e a conversa segue por escrito.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="center">
+    <div class="head">
+      <p class="eyebrow" data-i="b_e">Um retorno, nunca um disparo</p>
       <h2 data-i="b_h">Feito para não parecer robô e não incomodar ninguém</h2>
-      <p class="lead" data-i="b_l">É um retorno para quem procurou você. Nunca um disparo em massa.</p>
     </div>
-    <div class="grid g2">
-      <div class="card"><div class="ico">💬</div><h3 data-i="b1h">Uma mensagem por pessoa por dia</h3><p data-i="b1p">Mesmo que ela ligue cinco vezes. Se vocês já estão conversando, o app não manda nada.</p></div>
-      <div class="card"><div class="ico">👆</div><h3 data-i="b2h">Enviar sozinho ou perguntar antes</h3><p data-i="b2p">Prefere decidir? O celular pergunta "Fulano ligou. Enviar?" e você responde com um toque, até na tela bloqueada.</p></div>
-      <div class="card"><div class="ico">🚫</div><h3 data-i="b3h">Robô de telemarketing fica de fora</h3><p data-i="b3p">Toque de poucos segundos de número desconhecido não recebe resposta. E quando o número nem tem WhatsApp, o app mostra isso para você.</p></div>
-      <div class="card"><div class="ico">🕗</div><h3 data-i="b4h">Respeita o horário</h3><p data-i="b4p">Ninguém recebe mensagem sua de madrugada. Se a resposta atrasou, fora do horário que você escolher o app pergunta antes de enviar. Atende 24 horas? É só deixar liberado.</p></div>
-      <div class="card"><div class="ico">👨‍👩‍👧</div><h3 data-i="b5h">Quem nunca recebe</h3><p data-i="b5p">Coloque família e amigos na lista de quem nunca recebe, com um toque. E quem responder SAIR não recebe mais.</p></div>
-      <div class="card"><div class="ico">📲</div><h3 data-i="b6h">Você ligou e não atenderam?</h3><p data-i="b6p">Ligue uma chave e o app avisa por WhatsApp o contato salvo que você tentou falar com ele.</p></div>
+    <div class="feat">
+      <div><h3 data-i="b1h">Uma mensagem por pessoa por dia</h3><p data-i="b1p">Mesmo que ela ligue cinco vezes. Se vocês já estão conversando, o app não manda nada.</p></div>
+      <div><h3 data-i="b2h">Enviar sozinho ou perguntar antes</h3><p data-i="b2p">Prefere decidir? O celular pergunta se envia e você responde com um toque, até na tela bloqueada.</p></div>
+      <div><h3 data-i="b4h">Respeita o horário</h3><p data-i="b4p">Ninguém recebe mensagem sua de madrugada. Ficou tarde? Um toque em "Amanhã 8h" e ela sai sozinha de manhã.</p></div>
+      <div><h3 data-i="b5h">Quem nunca recebe</h3><p data-i="b5p">Coloque família e amigos na lista com um toque. E quem responder SAIR não recebe mais.</p></div>
+      <div><h3 data-i="b6h">Você ligou e não atenderam?</h3><p data-i="b6p">Ligue uma chave e o app avisa por WhatsApp o contato salvo que você tentou falar com ele.</p></div>
+      <div><h3 data-i="b7h">Tudo fica no seu celular</h3><p data-i="b7p">Sem cadastro, sem senha, sem servidor. Ligações, contatos e conversas não saem do aparelho.</p></div>
     </div>
   </div>
 </section>
 
 <section class="dark">
   <div class="wrap">
-    <div class="center">
-      <h2 data-i="e_h">Para quem vive do telefone</h2>
-      <p class="lead" data-i="e_l">Se o seu cliente liga antes de comprar, cada chamada perdida tem preço.</p>
+    <div class="head">
+      <p class="eyebrow" data-i="e_e">Para quem vive do telefone</p>
+      <h2 data-i="e_h">Se o cliente liga antes de comprar, cada chamada perdida tem preço</h2>
     </div>
-    <div class="grid g3">
-      <div class="card"><div class="ico">🧑‍⚕️</div><h3 data-i="e1h">Consultórios e clínicas</h3><p data-i="e1p">Em consulta você não atende. O paciente já recebe o caminho para agendar.</p></div>
-      <div class="card"><div class="ico">⚖️</div><h3 data-i="e2h">Advogados e contadores</h3><p data-i="e2p">Em audiência ou reunião, o cliente novo não fica sem resposta.</p></div>
-      <div class="card"><div class="ico">🔧</div><h3 data-i="e3h">Prestadores de serviço</h3><p data-i="e3p">Eletricista, encanador, mecânico: mãos ocupadas, orçamento garantido.</p></div>
-      <div class="card"><div class="ico">🏪</div><h3 data-i="e4h">Lojas e delivery</h3><p data-i="e4p">No horário de pico o pedido vai para o WhatsApp em vez de ir para o vizinho.</p></div>
-      <div class="card"><div class="ico">🏠</div><h3 data-i="e5h">Corretores e vendedores</h3><p data-i="e5p">Lead que liga está quente. Responder em segundos faz diferença.</p></div>
-      <div class="card"><div class="ico">👥</div><h3 data-i="e6h">Empresas com equipe</h3><p data-i="e6p">Um celular por atendente, cada um com sua mensagem. Sem mensalidade por usuário, sem sistema para aprender.</p></div>
+    <div class="who">
+      <div><b data-i="e1h">Consultórios e clínicas</b><span data-i="e1p">Em consulta você não atende. O paciente já recebe o caminho para agendar.</span></div>
+      <div><b data-i="e2h">Advogados e contadores</b><span data-i="e2p">Em audiência ou reunião, o cliente novo não fica sem resposta.</span></div>
+      <div><b data-i="e3h">Prestadores de serviço</b><span data-i="e3p">Eletricista, encanador, mecânico: mãos ocupadas, orçamento garantido.</span></div>
+      <div><b data-i="e4h">Lojas e delivery</b><span data-i="e4p">No horário de pico o pedido vai para o WhatsApp em vez de ir para o vizinho.</span></div>
+      <div><b data-i="e5h">Corretores e vendedores</b><span data-i="e5p">Quem liga está decidido. Responder em segundos faz diferença.</span></div>
+      <div><b data-i="e6h">Empresas com equipe</b><span data-i="e6p">Um celular por atendente, cada um com sua mensagem. Sem mensalidade por usuário.</span></div>
     </div>
   </div>
 </section>
 
 <section id="preco">
   <div class="wrap">
-    <div class="center">
-      <h2 data-i="pr_h">Um cliente recuperado já paga o ano inteiro</h2>
+    <div class="head">
+      <p class="eyebrow" data-i="pr_e">Preço de lançamento</p>
+      <h2 data-i="pr_h">Você paga uma vez e usa o ano inteiro</h2>
     </div>
     <div class="price">
-      <div class="ribbon" data-i="pr_r">Promoção de lançamento</div>
-      <div class="from" data-i="pr_from">de <s>R$ 147</s> por</div>
-      <div class="big" data-i="pr_big"><small>R$</small> 67,90</div>
-      <div class="per" data-i="pr_per">no Pix · acesso por 12 meses</div>
-      <div class="less" data-i="pr_less">menos de R$ 6 por mês</div>
-      <ul class="checks">
-        <li data-i="pr1">Todas as funções, sem limite de ligações</li>
-        <li data-i="pr2">Atualizações incluídas, direto no app</li>
-        <li data-i="pr3">Suporte pelo WhatsApp</li>
-        <li data-i="pr4">7 dias para desistir e receber o dinheiro de volta</li>
-      </ul>
-      <a class="btn block dl" id="buy" href="#" data-i="pr_btn">Baixar e ativar por R$ 67,90</a>
-      <p class="later" data-i="pr_how">Você instala, toca em "Pedir código e suporte" e paga no Pix pelo WhatsApp. O código chega na conversa.</p>
-      <button class="link" id="trial" data-i="pr_trial">Prefiro testar grátis primeiro</button>
+      <div class="pl">
+        <span class="tagline" data-i="pr_r">Pagamento único · não é mensalidade</span>
+        <div class="was" data-i="pr_from">de <s>R$ 147</s> por</div>
+        <div class="amount" data-i="pr_big"><small>R$</small>67,90</div>
+        <div class="once" data-i="pr_once">uma vez só, no Pix, por 12 meses de uso</div>
+        <div class="math" data-i="pr_math">R$ 67,90 ÷ 12 meses = <b>R$ 5,66 por mês</b>. Um cliente recuperado já paga o ano.</div>
+      </div>
+      <div class="pr">
+        <ul class="ticks">
+          <li data-i="pr1">Todas as funções, sem limite de ligações</li>
+          <li data-i="pr2">Atualizações incluídas, direto no app</li>
+          <li data-i="pr3">Suporte pelo WhatsApp</li>
+          <li data-i="pr4">7 dias para desistir e receber o dinheiro de volta</li>
+          <li data-i="pr5">Sem cobrança automática: renova só se quiser</li>
+        </ul>
+        <a class="btn full" id="buy" target="_blank" rel="noopener" data-i="pr_btn">Comprar pelo WhatsApp</a>
+        <p class="small" data-i="pr_how">Você chama no WhatsApp, paga no Pix e recebe o link de instalação com o seu código de ativação.</p>
+        <button class="link or" id="trial" data-i="pr_trial">Prefiro testar grátis primeiro</button>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section class="band">
   <div class="wrap">
-    <div class="center"><h2 data-i="i_h">Como instalar</h2><p class="lead" data-i="i_l">O app é baixado direto daqui, fora da loja do Google. Por isso o Android pede uma confirmação a mais.</p></div>
-    <div class="grid g3">
-      <div class="card step"><div class="num">1</div><div><h3 data-i="i1h">Baixe o arquivo</h3><p data-i="i1p">Toque em Baixar. Se o navegador avisar sobre o arquivo, escolha "Baixar mesmo assim".</p></div></div>
-      <div class="card step"><div class="num">2</div><div><h3 data-i="i2h">Abra e instale</h3><p data-i="i2p">O Android pode pedir para permitir a instalação e mostrar um aviso do Play Protect. Toque em "Instalar mesmo assim".</p></div></div>
-      <div class="card step"><div class="num">3</div><div><h3 data-i="i3h">Siga o passo a passo</h3><p data-i="i3p">O próprio app abre cada tela e mostra onde tocar. Leva uns 2 minutos.</p></div></div>
+    <div class="head">
+      <p class="eyebrow" data-i="i_e">Instalação</p>
+      <h2 data-i="i_h">Três passos e o celular já trabalha sozinho</h2>
+      <p class="lead" data-i="i_l">O app é baixado direto desta página, fora da loja do Google. Por isso o Android mostra avisos de confirmação: é assim com todo app instalado por link.</p>
+    </div>
+    <div class="steps">
+      <div><h3 data-i="i1h">Baixe o arquivo</h3><p data-i="i1p">O navegador avisa sobre o arquivo. Toque em "Baixar mesmo assim".</p></div>
+      <div><h3 data-i="i2h">Abra e instale</h3><p data-i="i2p">Permita a instalação e, no aviso do Play Protect, toque em "Instalar mesmo assim".</p></div>
+      <div><h3 data-i="i3h">Siga o passo a passo</h3><p data-i="i3p">O próprio app abre cada tela e mostra onde tocar.</p></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap" style="max-width:800px">
-    <div class="center"><h2 data-i="f_h">Perguntas frequentes</h2></div>
-    <div style="margin-top:28px">
-      <details><summary data-i="f4q">Funciona com o celular bloqueado?</summary><p data-i="f4a">Chamada perdida pelo WhatsApp é respondida na hora, mesmo bloqueado. Ligação normal com celular bloqueado por senha é respondida assim que você desbloquear, dentro do horário que você escolher.</p></details>
-      <details><summary data-i="f6q">Como é o pagamento e a ativação?</summary><p data-i="f6a">Pelo Pix. No app, toque em "Pedir código e suporte": abre uma conversa no WhatsApp, você paga e recebe um código de ativação válido por 12 meses para aquele aparelho. Não há cobrança automática: quando vencer, você renova se quiser.</p></details>
-      <details><summary data-i="f7q">Posso testar antes de pagar?</summary><p data-i="f7a">Pode: são 17 dias grátis. Só que o preço de R$ 67,90 vale para quem ativa na instalação. Depois do teste, o acesso de 12 meses sai por R$ 97.</p></details>
+  <div class="wrap">
+    <div class="head"><h2 data-i="f_h">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary data-i="f6q">Como é o pagamento e a ativação?</summary><p data-i="f6a">Pelo Pix, uma vez só. Você recebe um código de ativação válido por 12 meses para o seu aparelho. Não há cobrança automática: quando vencer, você renova se quiser.</p></details>
+      <details><summary data-i="f7q">Posso testar antes de pagar?</summary><p data-i="f7a">Pode: são 17 dias grátis. Só que o preço de R$ 67,90 vale para quem compra agora. Depois do teste, os 12 meses saem por R$ 97.</p></details>
+      <details><summary data-i="f4q">Funciona com o celular bloqueado?</summary><p data-i="f4a">Chamada perdida pelo WhatsApp é respondida na hora, mesmo bloqueado. Ligação normal com o celular bloqueado por senha é respondida assim que você desbloquear, dentro do horário que você escolher.</p></details>
       <details><summary data-i="f8q">E se eu trocar de celular?</summary><p data-i="f8a">O código vale para um aparelho. Trocou ou formatou? Chame o suporte pelo WhatsApp que a gente transfere.</p></details>
       <details><summary data-i="f5q">Funciona no iPhone?</summary><p data-i="f5a">Não. O iPhone não permite esse tipo de aplicativo. Funciona em celulares Android.</p></details>
       <details><summary data-i="f1q">A mensagem sai do meu número mesmo?</summary><p data-i="f1a">Sim. O app usa o WhatsApp ou o WhatsApp Business que já está no seu celular. A pessoa vê a mensagem como se você tivesse digitado.</p></details>
       <details><summary data-i="f2q">O app faz disparo em massa?</summary><p data-i="f2a">Não. Ele faz o que você faria à mão: responde quem ligou para você. É no máximo uma mensagem por pessoa por dia, com limite por hora, e nunca escreve para quem não te procurou. O Retorno Automático é um aplicativo independente, sem vínculo com o WhatsApp.</p></details>
-      <details><summary data-i="f3q">Por que o Android pede uma confirmação ao instalar?</summary><p data-i="f3a">Porque o app é baixado direto desta página, e não da loja do Google. O Android faz isso com todo app instalado por link: é só tocar em "Instalar mesmo assim". Para trabalhar, o app precisa ver quem ligou e tocar em Enviar por você, e nada disso sai do seu celular.</p></details>
+      <details><summary data-i="f3q">Por que o Android pede confirmação ao instalar?</summary><p data-i="f3a">Porque o app é baixado direto desta página, e não da loja do Google. O Android faz isso com todo app instalado por link. Para trabalhar, o app precisa ver quem ligou e tocar em Enviar por você, e nada disso sai do seu celular.</p></details>
     </div>
   </div>
 </section>
 
 <section class="dark">
-  <div class="wrap center">
-    <h2 data-i="z_h">A próxima ligação perdida pode ser a última sem resposta</h2>
-    <p class="lead" data-i="z_l">Instale agora e deixe o celular trabalhar por você.</p>
-    <div class="cta" style="justify-content:center"><a class="btn dl" href="#" data-i="pr_btn">Baixar e ativar por R$ 67,90</a><a class="btn ghost" id="wa" target="_blank" rel="noopener" data-i="z_wa">Tirar dúvida no WhatsApp</a></div>
+  <div class="wrap">
+    <div class="head" style="margin-bottom:26px">
+      <h2 data-i="z_h">A próxima ligação perdida pode ser a última sem resposta</h2>
+      <p class="lead" data-i="z_l">Instale agora e deixe o celular trabalhar por você.</p>
+    </div>
+    <div class="cta"><a class="btn" href="#preco" data-i="z_btn">Quero no meu celular</a><a class="btn line" id="wa" target="_blank" rel="noopener" data-i="z_wa">Tirar dúvida no WhatsApp</a></div>
   </div>
 </section>
 
@@ -312,22 +410,36 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
   <p style="margin-top:6px" data-i="ft2">Preços de lançamento podem mudar sem aviso. Compra pela internet: 7 dias para desistir.</p>
 </footer>
 
-<div class="sticky">
-  <div class="p"><span data-i="st_p">R$ 67,90</span><small data-i="st_s">12 meses · no Pix</small></div>
-  <a class="btn dl" href="#" data-i="st_b">Baixar agora</a>
+<div class="dock">
+  <span><b data-i="st_p">Retorno Automático</b><span data-i="st_s">Android · teste grátis</span></span>
+  <button class="btn dl" data-i="st_b">Baixar agora</button>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal" id="mtrial" role="dialog" aria-modal="true">
   <div class="box">
-    <button class="x" id="close" aria-label="Fechar">×</button>
+    <button class="x" data-close aria-label="Fechar">×</button>
     <h3 data-i="mo_h">Quer testar antes? São 17 dias grátis</h3>
     <p data-i="mo_p">Instale e use tudo sem pagar nada. Só fique sabendo da diferença de preço:</p>
     <div class="cmp">
-      <div class="best"><span data-i="mo_a">Ativando na instalação</span><b data-i="mo_ap">R$ 67,90</b><span data-i="mo_y">12 meses</span></div>
-      <div><span data-i="mo_b">Depois do teste grátis</span><b data-i="mo_bp">R$ 97</b><span data-i="mo_y">12 meses</span></div>
+      <div class="best"><span data-i="mo_a">Comprando agora</span><b data-i="mo_ap">R$ 67,90</b><span data-i="mo_y">uma vez, 12 meses</span></div>
+      <div><span data-i="mo_b">Depois do teste grátis</span><b data-i="mo_bp">R$ 97</b><span data-i="mo_y">uma vez, 12 meses</span></div>
     </div>
-    <a class="btn block dl" href="#" data-i="mo_btn">Baixar e testar grátis</a>
-    <p class="micro" data-i="mo_m">Sem cadastro e sem cartão. Você decide depois.</p>
+    <button class="btn full dl" data-i="mo_btn">Baixar e testar grátis</button>
+    <p class="small" data-i="mo_m" style="text-align:center">Sem cadastro e sem cartão. Você decide depois.</p>
+  </div>
+</div>
+
+<div class="modal" id="mguide" role="dialog" aria-modal="true">
+  <div class="box">
+    <button class="x" data-close aria-label="Fechar">×</button>
+    <h3 data-i="g_h">Antes de baixar: o Android vai mostrar 3 avisos</h3>
+    <p data-i="g_p">É normal. Acontece com qualquer app baixado fora da loja do Google. Faça assim:</p>
+    <ol class="warns">
+      <li><span><b data-i="g1">Toque em "Baixar mesmo assim"</b><em data-i="g1e">quando o navegador disser que o arquivo pode ser prejudicial.</em></span></li>
+      <li><span><b data-i="g2">Ligue "Permitir desta fonte"</b><em data-i="g2e">se o Android pedir permissão para instalar. Depois volte.</em></span></li>
+      <li><span><b data-i="g3">Toque em "Instalar mesmo assim"</b><em data-i="g3e">no aviso do Play Protect (às vezes fica em "Mais detalhes").</em></span></li>
+    </ol>
+    <a class="btn full" id="go" data-i="g_btn">Entendi, baixar agora</a>
   </div>
 </div>
 
@@ -335,67 +447,68 @@ footer{padding:40px 0 20px;color:var(--mut);font-size:14px;text-align:center}
 var APK="https://github.com/diegoirs23/retorno-automatico-app/releases/latest/download/RetornoAutomatico.apk";
 var WA="5551989272716";
 var ES={
-pill:"Esencial para quien vende por WhatsApp o presta servicios",
-h1:'¿Te llamaron y no atendiste? <span class="hl">La persona recibe tu mensaje por WhatsApp. Solo.</span>',
-lead:"Está bien no atender. Retorno Automático retoma la conversación por WhatsApp con quien es una persona real, y deja al robot de telemarketing hablando solo.",
+eyebrow:"Para quien vende por WhatsApp o presta servicios",
+q1:"“Ahora no puedo atender.”",q2:"“La verdad, ya ni me gusta contestar el teléfono.”",q3:"“Seguro es telemarketing otra vez…”",
+h1:"¿Te llamaron y no atendiste? WhatsApp responde por ti.",
+lead:"Está bien no atender. Retorno Automático envía tu mensaje al instante a quien llamó, retoma la conversación con quien es una persona real y deja al robot de telemarketing hablando solo.",
 cta1:"Lo quiero en mi celular",cta2:"Ver cómo funciona",
-c1:"Separa clientes de telemarketing: ves quién tiene WhatsApp y quién es robot",c2:"Se instala en 2 minutos en Android, sin registro ni contraseña",c3:"Un solo pago para usar el año entero",
+fa1:"<b>Un solo pago</b> para usar el año entero",fa2:"<b>2 minutos</b> para instalar",fa3:"<b>Android</b>, con WhatsApp o WhatsApp Business",
 ios:"Estás en un iPhone. Por ahora Retorno Automático funciona solo en celulares Android.",
 desk:"Estás en la computadora. La app se instala en el celular Android:",sendme:"enviar este enlace a mi WhatsApp",
-q1:"“Ahora no puedo atender.”",q2:"“La verdad, ya ni me gusta contestar el teléfono.”",q3:"“Seguro es telemarketing otra vez…”",
-m_name:"Cliente nuevo",m_today:"HOY",m_missed:"📞 Llamada perdida a las 14:32",
+m_name:"Cliente nuevo",m_today:"HOY",m_missed:"Llamada perdida a las 14:32",
 m_me:"Hola, vi que me llamaste. Ahora no puedo atender, pero podemos hablar por aquí. ¿Qué necesitas?",m_tag:"enviado solo por la app",
-m_you:"¡Hola! Quería un presupuesto, puede ser por aquí 🙂",
-p_h:"Hoy casi nadie llama dos veces",p_l:"Estás atendiendo, manejando, en una reunión o simplemente no lo viste. Cuando devuelves la llamada, la persona ya lo resolvió con otro.",
-p1h:"Llamada perdida es venta perdida",p1p:"Quien necesita un servicio llama al siguiente de la lista. Pocos dejan mensaje.",
-p2h:"Devolver la llamada casi nunca funciona",p2p:"Llamas de vuelta, cae en el buzón, y los dos siguen sin encontrarse.",
-p3h:"Y además está el telemarketing",p3p:"La mitad de las llamadas son robots. Pierdes tiempo sin saber cuáles eran de personas reales.",
-h_h:"Funciona en 3 pasos, y tú solo haces el primero",
-h1h:"Instalas y escribes tu mensaje",h1p:"Una sola vez. La app te guía en cada toque de la configuración.",
-h2h:"Alguien llama y no atiendes",h2p:"Vale para llamada normal y para llamada por WhatsApp.",
-h3h:"La persona recibe tu WhatsApp",h3p:"Con tu mensaje, desde tu número. Ella responde y la conversación sigue por escrito.",
-b_h:"Hecho para no parecer robot y no molestar a nadie",b_l:"Es una respuesta para quien te buscó. Nunca un envío masivo.",
-b1h:"Un mensaje por persona por día",b1p:"Aunque llame cinco veces. Si ya están conversando, la app no envía nada.",
-b2h:"Enviar solo o preguntar antes",b2p:'¿Prefieres decidir? El celular pregunta "Fulano llamó. ¿Enviar?" y respondes con un toque, incluso con la pantalla bloqueada.',
-b3h:"El robot de telemarketing queda fuera",b3p:"Un timbre de pocos segundos de un número desconocido no recibe respuesta. Y cuando el número ni tiene WhatsApp, la app te lo muestra.",
-b4h:"Respeta el horario",b4p:"Nadie recibe un mensaje tuyo de madrugada. Si la respuesta se atrasó, fuera del horario que elijas la app pregunta antes de enviar. ¿Atiendes 24 horas? Solo déjalo liberado.",
-b5h:"Quién nunca recibe",b5p:"Pon a familia y amigos en la lista de quién nunca recibe, con un toque. Y quien responda SALIR no recibe más.",
-b6h:"¿Llamaste y no te atendieron?",b6p:"Activa un interruptor y la app avisa por WhatsApp al contacto guardado que intentaste hablar con él.",
-s_h:"¿Persona real o telemarketing? La app lo separa por ti",s_l:"El robot suena pocos segundos y corta: ese ni recibe respuesta. Y cuando el número que llamó no tiene WhatsApp, eso aparece en tu lista. De un vistazo sabes a quién vale la pena devolverle la llamada.",
+m_you:"¡Hola! Quería un presupuesto, puede ser por aquí",
+v_e:"La misma llamada, dos finales",v_h:"Hoy casi nadie llama dos veces",
+v_a:"Sin la app",va1:"El cliente llama. Estás ocupado.",va2:"Llama al siguiente de la lista.",va3:"Devuelves la llamada. Cae en el buzón.",va4:"Venta perdida.",
+v_b:"Con Retorno Automático",vb1:"El cliente llama. Estás ocupado.",vb2:"Recibe tu mensaje por WhatsApp.",vb3:"Responde lo que necesita.",vb4:"Cierras por escrito, cuando puedas.",
+s_e:"Filtro de telemarketing",s_h:"¿Persona real o robot? La app lo separa por ti",
+s_l:"El robot suena pocos segundos y corta: ese ni recibe respuesta. Y cuando el número que llamó no tiene WhatsApp, eso aparece en tu lista. De un vistazo sabes a quién vale la pena devolverle la llamada.",
 s1:"Mira qué números tienen WhatsApp y cuáles no",s2:"Marcador de la semana: llamadas perdidas, mensajes enviados y quién volvió a hablar",s3:"Solo números y horarios: la app no lee tus conversaciones",
 s_t:"Últimos 7 días",s_a:"llamadas perdidas",s_b:"mensajes enviados",s_c:"volvieron a hablar",
 r1:"Mensaje enviado",r2:"Parecía robot",r3:"No tiene WhatsApp",s_ex:"Ejemplo ilustrativo de la pantalla de la app.",
-e_h:"Para quien vive del teléfono",e_l:"Si tu cliente llama antes de comprar, cada llamada perdida tiene precio.",
+b_e:"Una respuesta, nunca un envío masivo",b_h:"Hecho para no parecer robot y no molestar a nadie",
+b1h:"Un mensaje por persona por día",b1p:"Aunque llame cinco veces. Si ya están conversando, la app no envía nada.",
+b2h:"Enviar solo o preguntar antes",b2p:"¿Prefieres decidir? El celular pregunta si envía y respondes con un toque, incluso con la pantalla bloqueada.",
+b4h:"Respeta el horario",b4p:"Nadie recibe un mensaje tuyo de madrugada. ¿Se hizo tarde? Un toque en \"Mañana 8h\" y sale solo por la mañana.",
+b5h:"Quién nunca recibe",b5p:"Pon a familia y amigos en la lista con un toque. Y quien responda SALIR no recibe más.",
+b6h:"¿Llamaste y no te atendieron?",b6p:"Activa un interruptor y la app avisa por WhatsApp al contacto guardado que intentaste hablar con él.",
+b7h:"Todo queda en tu celular",b7p:"Sin registro, sin contraseña, sin servidor. Llamadas, contactos y conversaciones no salen del equipo.",
+e_e:"Para quien vive del teléfono",e_h:"Si el cliente llama antes de comprar, cada llamada perdida tiene precio",
 e1h:"Consultorios y clínicas",e1p:"En consulta no atiendes. El paciente ya recibe el camino para agendar.",
 e2h:"Abogados y contadores",e2p:"En audiencia o reunión, el cliente nuevo no se queda sin respuesta.",
 e3h:"Prestadores de servicios",e3p:"Electricista, plomero, mecánico: manos ocupadas, presupuesto asegurado.",
 e4h:"Tiendas y delivery",e4p:"En la hora pico el pedido va a WhatsApp en vez de irse con el vecino.",
-e5h:"Agentes y vendedores",e5p:"El lead que llama está caliente. Responder en segundos marca la diferencia.",
-e6h:"Empresas con equipo",e6p:"Un celular por persona, cada uno con su mensaje. Sin mensualidad por usuario, sin sistema que aprender.",
-pr_h:"Un cliente recuperado ya paga el año entero",pr_r:"Promoción de lanzamiento",
-pr_from:"acceso completo",pr_big:'12 <small>meses</small>',pr_per:"precio de lanzamiento · pago único",pr_less:"consulta el valor para tu país por WhatsApp",
-pr1:"Todas las funciones, sin límite de llamadas",pr2:"Actualizaciones incluidas, directo en la app",pr3:"Soporte por WhatsApp",pr4:"7 días para desistir y recibir tu dinero de vuelta",
-pr_btn:"Descargar y activar",pr_how:'Instalas, tocas "Pedir código y soporte" y coordinas el pago por WhatsApp. El código llega en la conversación.',
-pr_trial:"Prefiero probar gratis primero",
-i_h:"Cómo instalar",i_l:"La app se descarga directo de aquí, fuera de la tienda de Google. Por eso Android pide una confirmación más.",
-i1h:"Descarga el archivo",i1p:'Toca Descargar. Si el navegador avisa sobre el archivo, elige "Descargar de todos modos".',
-i2h:"Ábrelo e instala",i2p:'Android puede pedir permiso para instalar y mostrar un aviso de Play Protect. Toca "Instalar de todos modos".',
-i3h:"Sigue el paso a paso",i3p:"La propia app abre cada pantalla y muestra dónde tocar. Toma unos 2 minutos.",
+e5h:"Agentes y vendedores",e5p:"Quien llama ya está decidido. Responder en segundos marca la diferencia.",
+e6h:"Empresas con equipo",e6p:"Un celular por persona, cada uno con su mensaje. Sin mensualidad por usuario.",
+pr_e:"Precio de lanzamiento",pr_h:"Pagas una vez y lo usas el año entero",
+pr_r:"Pago único · no es mensualidad",pr_from:"acceso completo por",pr_big:"12 <small>meses</small>",pr_once:"un solo pago, sin cobros automáticos",
+pr_math:"Consulta por WhatsApp el valor y la forma de pago en tu país. Un cliente recuperado ya paga el año.",
+pr1:"Todas las funciones, sin límite de llamadas",pr2:"Actualizaciones incluidas, directo en la app",pr3:"Soporte por WhatsApp",pr4:"7 días para desistir y recibir tu dinero de vuelta",pr5:"Sin cobro automático: renuevas solo si quieres",
+pr_btn:"Comprar por WhatsApp",pr_how:"Escribes por WhatsApp, coordinas el pago y recibes el enlace de instalación con tu código de activación.",pr_trial:"Prefiero probar gratis primero",
+i_e:"Instalación",i_h:"Tres pasos y el celular ya trabaja solo",i_l:"La app se descarga directo de esta página, fuera de la tienda de Google. Por eso Android muestra avisos de confirmación: es así con toda app instalada por enlace.",
+i1h:"Descarga el archivo",i1p:"El navegador avisa sobre el archivo. Toca \"Descargar de todos modos\".",
+i2h:"Ábrelo e instala",i2p:"Permite la instalación y, en el aviso de Play Protect, toca \"Instalar de todos modos\".",
+i3h:"Sigue el paso a paso",i3p:"La propia app abre cada pantalla y muestra dónde tocar.",
 f_h:"Preguntas frecuentes",
+f6q:"¿Cómo es el pago y la activación?",f6a:"Un solo pago. Recibes un código de activación válido por 12 meses para tu equipo. No hay cobro automático: cuando venza, renuevas si quieres.",
+f7q:"¿Puedo probar antes de pagar?",f7a:"Sí: son 17 días gratis. El mejor precio es para quien compra ahora; después de la prueba el valor es mayor.",
+f4q:"¿Funciona con el celular bloqueado?",f4a:"La llamada perdida por WhatsApp se responde al instante, incluso bloqueado. La llamada normal con el celular bloqueado con clave se responde apenas lo desbloquees, dentro del horario que elijas.",
+f8q:"¿Y si cambio de celular?",f8a:"El código vale para un equipo. ¿Cambiaste o formateaste? Escribe al soporte por WhatsApp y lo transferimos.",
+f5q:"¿Funciona en iPhone?",f5a:"No. El iPhone no permite este tipo de aplicación. Funciona en celulares Android.",
 f1q:"¿El mensaje sale de mi número?",f1a:"Sí. La app usa el WhatsApp o WhatsApp Business que ya está en tu celular. La persona ve el mensaje como si lo hubieras escrito tú.",
 f2q:"¿La app hace envíos masivos?",f2a:"No. Hace lo que harías a mano: responde a quien te llamó. Es máximo un mensaje por persona por día, con límite por hora, y nunca le escribe a quien no te buscó. Retorno Automático es una aplicación independiente, sin vínculo con WhatsApp.",
-f3q:"¿Por qué Android pide una confirmación al instalar?",f3a:"Porque la app se descarga directo de esta página y no de la tienda de Google. Android hace eso con toda app instalada por enlace: solo toca \"Instalar de todos modos\". Para trabajar, la app necesita ver quién llamó y tocar Enviar por ti, y nada de eso sale de tu celular.",
-f4q:"¿Funciona con el celular bloqueado?",f4a:"La llamada perdida por WhatsApp se responde al instante, incluso bloqueado. La llamada normal con el celular bloqueado con clave se responde apenas lo desbloquees, dentro del horario que elijas.",
-f5q:"¿Funciona en iPhone?",f5a:"No. El iPhone no permite este tipo de aplicación. Funciona en celulares Android.",
-f6q:"¿Cómo es el pago y la activación?",f6a:'En la app, toca "Pedir código y soporte": se abre una conversación de WhatsApp, coordinas el pago y recibes un código de activación válido por 12 meses para ese equipo. No hay cobro automático: cuando venza, renuevas si quieres.',
-f7q:"¿Puedo probar antes de pagar?",f7a:"Sí: son 17 días gratis. El mejor precio es para quien activa al instalar; después de la prueba el valor es mayor.",
-f8q:"¿Y si cambio de celular?",f8a:"El código vale para un equipo. ¿Cambiaste o formateaste? Escribe al soporte por WhatsApp y lo transferimos.",
-z_h:"La próxima llamada perdida puede ser la última sin respuesta",z_l:"Instálalo ahora y deja que el celular trabaje por ti.",z_wa:"Consultar por WhatsApp",
+f3q:"¿Por qué Android pide confirmación al instalar?",f3a:"Porque la app se descarga directo de esta página y no de la tienda de Google. Android hace eso con toda app instalada por enlace. Para trabajar, la app necesita ver quién llamó y tocar Enviar por ti, y nada de eso sale de tu celular.",
+z_h:"La próxima llamada perdida puede ser la última sin respuesta",z_l:"Instálalo ahora y deja que el celular trabaje por ti.",z_btn:"Lo quiero en mi celular",z_wa:"Consultar por WhatsApp",
 ft1:"Retorno Automático es una aplicación independiente. No está afiliada, patrocinada ni avalada por WhatsApp ni por Meta.",ft2:"Los precios de lanzamiento pueden cambiar sin aviso. 7 días para desistir de la compra.",
-st_p:"12 meses",st_s:"precio de lanzamiento",st_b:"Descargar",
+st_p:"Retorno Automático",st_s:"Android · prueba gratis",st_b:"Descargar",
 mo_h:"¿Quieres probar antes? Son 17 días gratis",mo_p:"Instala y usa todo sin pagar nada. Solo ten en cuenta la diferencia de precio:",
-mo_a:"Activando al instalar",mo_ap:"Mejor precio",mo_b:"Después de la prueba",mo_bp:"Precio mayor",mo_y:"12 meses",
-mo_btn:"Descargar y probar gratis",mo_m:"Sin registro y sin tarjeta. Decides después."
+mo_a:"Comprando ahora",mo_ap:"Mejor precio",mo_b:"Después de la prueba",mo_bp:"Precio mayor",mo_y:"un pago, 12 meses",
+mo_btn:"Descargar y probar gratis",mo_m:"Sin registro y sin tarjeta. Decides después.",
+g_h:"Antes de descargar: Android va a mostrar 3 avisos",g_p:"Es normal. Pasa con cualquier app descargada fuera de la tienda de Google. Haz así:",
+g1:"Toca \"Descargar de todos modos\"",g1e:"cuando el navegador diga que el archivo puede ser dañino.",
+g2:"Activa \"Permitir desde esta fuente\"",g2e:"si Android pide permiso para instalar. Después vuelve.",
+g3:"Toca \"Instalar de todos modos\"",g3e:"en el aviso de Play Protect (a veces está en \"Más detalles\").",
+g_btn:"Entendido, descargar ahora"
 };
 var PT={},lang="pt";
 document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");if(!(k in PT))PT[k]=e.innerHTML});
@@ -404,9 +517,10 @@ function setLang(l){
   document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");e.innerHTML=(k in d)?d[k]:PT[k]});
   document.documentElement.lang=l==="es"?"es":"pt-BR";
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
-  document.title=l==="es"?"Retorno Automático: quien te llamó y no atendiste recibe tu mensaje por WhatsApp":"Retorno Automático: quem ligou e você não atendeu recebe sua mensagem no WhatsApp";
-  var q=l==="es"?"Hola, tengo una duda sobre Retorno Automático.":"Olá! Tenho uma dúvida sobre o Retorno Automático.";
-  document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(q);
+  var ask=l==="es"?"Hola, tengo una duda sobre Retorno Automático.":"Olá! Tenho uma dúvida sobre o Retorno Automático.";
+  var buy=l==="es"?"Hola, quiero comprar Retorno Automático (12 meses).":"Olá! Quero comprar o Retorno Automático no preço de lançamento (R$ 67,90 por 12 meses).";
+  document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(ask);
+  document.getElementById("buy").href="https://wa.me/"+WA+"?text="+encodeURIComponent(buy);
   document.getElementById("sendme").href="https://wa.me/?text="+encodeURIComponent((l==="es"?"Instalar Retorno Automático: ":"Instalar o Retorno Automático: ")+location.href.split("#")[0]);
   try{localStorage.setItem("lang",l)}catch(e){}
 }
@@ -419,27 +533,30 @@ document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function
 var ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/.test(ua);
 if(isIOS)document.getElementById("ios").style.display="block";
 else if(!isAndroid)document.getElementById("desk").style.display="block";
-document.querySelectorAll(".dl").forEach(function(a){
-  if(a.getAttribute("href")==="#preco")return;
-  a.href=APK;
-  a.addEventListener("click",function(e){ if(!isAndroid){e.preventDefault();document.getElementById(isIOS?"ios":"desk").scrollIntoView({behavior:"smooth",block:"center"});closeModal()} });
-});
 
-var modal=document.getElementById("modal"),shown=false;
-function openModal(){modal.classList.add("on");shown=true}
-function closeModal(){modal.classList.remove("on")}
-document.getElementById("trial").onclick=openModal;
-document.getElementById("close").onclick=closeModal;
-modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+var shown=false;
+function openM(id){document.querySelectorAll(".modal").forEach(function(m){m.classList.remove("on")});document.getElementById(id).classList.add("on")}
+function closeAll(){document.querySelectorAll(".modal").forEach(function(m){m.classList.remove("on")})}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeAll});
+document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)closeAll()})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+document.getElementById("trial").onclick=function(){shown=true;openM("mtrial")};
+document.getElementById("go").href=APK;
+document.getElementById("go").addEventListener("click",function(){setTimeout(closeAll,400)});
+// Baixar: fora do Android mostra o aviso; no Android explica os 3 avisos antes.
+document.querySelectorAll(".dl").forEach(function(b){b.addEventListener("click",function(){
+  shown=true;
+  if(!isAndroid){closeAll();document.getElementById(isIOS?"ios":"desk").scrollIntoView({behavior:"smooth",block:"center"});return}
+  openM("mguide");
+})});
 // Saindo da pagina: oferece o teste gratis, uma vez so.
-document.addEventListener("mouseout",function(e){if(!shown&&!e.relatedTarget&&e.clientY<8)openModal()});
+document.addEventListener("mouseout",function(e){if(!shown&&!e.relatedTarget&&e.clientY<8){shown=true;openM("mtrial")}});
 var maxY=0,seenPrice=false;
 window.addEventListener("scroll",function(){
   var y=window.scrollY,p=document.getElementById("preco");
   if(p.getBoundingClientRect().top<window.innerHeight*.5)seenPrice=true;
   if(y>maxY)maxY=y;
-  if(!shown&&seenPrice&&isAndroid&&maxY-y>900)openModal();
+  if(!shown&&seenPrice&&isAndroid&&maxY-y>900){shown=true;openM("mtrial")}
 },{passive:true});
 </script>
 </body>
