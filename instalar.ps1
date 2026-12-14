@@ -27,7 +27,8 @@ if (-not (Test-Path $Adb)) {
 # 2. O aplicativo, conferido pela impressão digital publicada junto.
 Diga "2/4  Baixando o Retorno Automático..."
 try {
-  $V = Invoke-RestMethod -UseBasicParsing "$Base/version.json"
+  Invoke-WebRequest -UseBasicParsing "$Base/version.json" -OutFile "version.json"
+  $V = Get-Content -Raw "version.json" | ConvertFrom-Json
   Invoke-WebRequest -UseBasicParsing "$Base/RetornoAutomatico.apk" -OutFile "RetornoAutomatico.apk"
 } catch { Falhou "Não consegui baixar o aplicativo. Confira a internet." }
 if ((Get-FileHash "RetornoAutomatico.apk" -Algorithm SHA256).Hash.ToLower() -ne $V.sha256) { Falhou "O arquivo baixado não confere. Tente de novo." }
