@@ -3,6 +3,8 @@
 # Uso: curl -fsSL https://diegoirs23.github.io/retorno-automatico-app/instalar.sh | bash
 # Usa a ferramenta oficial do Google (adb) e instala pelo cabo USB. Não muda nada no computador além de uma pasta própria.
 set -u
+# Tudo dentro de uma funcao: com "curl | bash" o script inteiro e lido antes de rodar.
+principal(){
 BASE="https://github.com/diegoirs23/retorno-automatico-app/releases/latest/download"
 DIR="$HOME/Library/Application Support/RetornoAutomatico"
 PKG="app.retornoautomatico"
@@ -81,3 +83,5 @@ diga "${B}${G}Pronto! O Retorno Automático está instalado e aberto no celular.
 diga "Pode tirar o cabo. Desligamos a Depuração USB para você."
 diga "Agora é só seguir as telas do app no celular."
 diga ""
+}
+principal < /dev/null
